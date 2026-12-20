@@ -20,7 +20,7 @@ In **Territory Wars**, meiner PvP-Mod für [Fireworks Mania](https://store.steam
 | Spielmodus wählen, Regeln einstellen und Runde starten | 📐 Entwurf bestätigt |
 | Spieler manuell oder zufällig auf Team Rot und Team Blau verteilen | 📐 Entwurf bestätigt |
 | Freie Startgebiete wählen und fremde Flaggen erobern | ⏳ Geplant |
-| Schaden nach Entfernung zur Explosion berechnen | 🧮 Logik getestet, Spielanbindung offen |
+| Schaden nach Entfernung zur Explosion berechnen | 🛠️ Spielanbindung offen |
 | Runde beenden und auf derselben Karte neu starten | ⏳ Geplant |
 
 ## So soll eine Runde ablaufen
@@ -61,16 +61,6 @@ Den gemeinsamen Test in Fireworks Mania **2026.12.2** plane ich zuerst zu zweit 
 ### Zusammenspiel mit Workshop-Mods
 
 Nach dem ersten Vergleich aktiviere ich eine zusätzliche Workshop-Mod, die mindestens einem Gast fehlt. Vor der Einladung teile ich die Mod-Liste mit meinen Freunden. Wir prüfen, ob das Spiel vor dem Download nachfragt, ob beide Mods funktionieren und ob der Gast nach der Runde weiterhin kein Abo für die Zusatzmod hat.
-
-## Logiktests
-
-Mit dem **.NET 8 SDK** könnt ihr die Tests im Projektordner ohne Unity und ohne Spielstart ausführen.
-
-```sh
-dotnet run --project Tests/Logic
-```
-
-Die Tests prüfen unter anderem die Schadensberechnung, die Wartezeit und das Verhalten bei Verbindungsabbrüchen. Für zwei und vier simulierte Verbindungen erwarten wir nach fünf Sekunden jeweils 70 Test-HP. Am Ende solltet ihr `42 Prüfungen bestanden.` sehen.
 
 ## Fehler melden
 
