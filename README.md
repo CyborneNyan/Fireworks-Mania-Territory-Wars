@@ -17,6 +17,12 @@ Meine Idee für die PvP-Mod ist einfach. Wir wählen auf der Karte jeweils ein f
 
 Die Gebietskämpfe, den Schaden an Spielern und die Begrenzung auf vier Teilnehmer muss ich noch einbauen.
 
+## Welche Spielmodi plane ich noch?
+
+Später möchte ich den Spielmodus vor jeder Runde im selben Menü auswählen können. Für die Zeit nach dem ersten spielbaren Prototyp plane ich **Hide & Seek**.
+
+Ein Team versteckt sich, das andere sucht. Wer sucht, darf die Stadt nicht betreten und muss von außerhalb nach den Versteckten suchen. Vor der Runde legen wir fest, wie viele Feuerwerkskörper zur Verfügung stehen. Wie wir den Vorrat aufteilen und wann jemand als gefunden gilt, ist noch offen.
+
 ## Kann ich andere Mods mitbenutzen?
 
 Ich möchte Territory Wars auch zusammen mit anderen Workshop-Mods spielen. Beim ersten gemeinsamen Test probieren wir eine zusätzliche Mod aus und vergleichen, ob der Testböller bei allen dieselbe ID und dieselben Test-HP anzeigt.
