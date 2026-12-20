@@ -6,7 +6,7 @@ Meine Idee für die PvP-Mod ist einfach. Wir wählen auf der Karte jeweils ein f
 
 > **Version 0.1.0 · Mein erster Netzwerktest**
 >
-> Ich habe die Test-Mod zum ersten Mal erfolgreich gebaut. Der erste Test im Spiel und die gemeinsame Runde mit meinen Freunden stehen noch aus. Hier teile ich den Quellcode. Eine fertige `.mod` gibt es bisher nicht zum Herunterladen.
+> Ich habe die Test-Mod zweimal erfolgreich gebaut und für meinen Einzeltest installiert. Das Platzieren und Zünden im Spiel und die gemeinsame Runde mit meinen Freunden stehen noch aus. Hier teile ich den Quellcode. Eine fertige `.mod` gibt es bisher nicht zum Herunterladen.
 
 ## So stelle ich mir eine Runde vor
 
@@ -16,6 +16,12 @@ Meine Idee für die PvP-Mod ist einfach. Wir wählen auf der Karte jeweils ein f
 - **Den Überblick behalten** · Der Host soll Besitz, Eroberungszeit und HP verwalten, damit wir alle denselben Stand sehen.
 
 Die Gebietskämpfe, den Schaden an Spielern und die Begrenzung auf vier Teilnehmer muss ich noch einbauen.
+
+## Kann ich andere Mods mitbenutzen?
+
+Ich möchte Territory Wars auch zusammen mit anderen Workshop-Mods spielen. Beim ersten gemeinsamen Test probieren wir eine zusätzliche Mod aus und vergleichen, ob der Testböller bei allen dieselbe ID und dieselben Test-HP anzeigt.
+
+Laut den [Hinweisen zum Spielupdate vom 17. Dezember 2026](https://steamdb.info/patchnotes/27439976/) lädt Fireworks Mania fehlende Workshop-Mods für die Sitzung, ohne sie zu abonnieren. Meine lokale Testdatei wird dabei nicht mitgeschickt. Ich teile die Mod-Liste vor der Einladung mit meinen Freunden. Eine eigene Abfrage vor dem Download kann ich mit den [offiziellen Mod Tools](https://laumania.github.io/FireworksMania.ModTools/scripting/entry-points/) bisher nicht anzeigen.
 
 ## Was ich mit Version 0.1.0 prüfen will
 

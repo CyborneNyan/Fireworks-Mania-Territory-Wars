@@ -39,19 +39,29 @@ $drive = $null
 try {
     $buildRoot = $root
     if ($root -match '[^\x00-\x7f]') {
-        $free = 'T:', 'U:', 'V:', 'W:' | Where-Object { ![IO.Directory]::Exists("$_\") } | Select-Object -First 1
+        # Match the exact Unicode target when releasing the mapping, even if subst.exe
+        # would replace characters in its console output.
+        Add-Type -Namespace TerritoryWars -Name DosDevice -MemberDefinition @"
+[System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]
+public static extern bool DefineDosDevice(uint flags, string device, string target);
+"@
+        $used = [IO.DriveInfo]::GetDrives().Name
+        $free = 'T:', 'U:', 'V:', 'W:' | Where-Object { "$_\" -notin $used } | Select-Object -First 1
         if (!$free) { throw 'Kein freier temporärer Laufwerksbuchstabe.' }
         subst.exe $free $root
         if ($LASTEXITCODE -ne 0) { throw 'Temporärer Projektpfad konnte nicht eingerichtet werden.' }
         $drive = $free
         $buildRoot = $drive
     }
-    $arguments = "-batchmode -quit -projectPath `"$buildRoot\Unity`" -logFile `"$log`" -executeMethod Timo.TerritoryWars.Editor.BuildProbe.Build"
+    $arguments = "-batchmode -quit -projectPath `"$buildRoot\Unity`" -logFile `"$log`" -territoryRoot `"$root`" -executeMethod Timo.TerritoryWars.Editor.BuildProbe.Build"
     $process = Start-Process -FilePath $Editor -ArgumentList $arguments -WorkingDirectory "$buildRoot\Unity" -WindowStyle Hidden -PassThru
     $process.WaitForExit()
 }
 finally {
-    if ($drive -and ((subst.exe) -contains "$drive\: => $root")) { subst.exe $drive /D }
+    # RAW_TARGET_PATH | REMOVE_DEFINITION | EXACT_MATCH_ON_REMOVE
+    if ($drive -and ![TerritoryWars.DosDevice]::DefineDosDevice(7, $drive, "\??\$root")) {
+        throw "Temporäre Zuordnung $drive konnte nicht gelöst werden. Win32-Fehler $([Runtime.InteropServices.Marshal]::GetLastWin32Error())."
+    }
 }
 if ($process.ExitCode -ne 0) { throw "Unity-Fehler $($process.ExitCode). Siehe $log" }
 $messages = Get-Content -LiteralPath $log -Raw
