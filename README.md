@@ -6,20 +6,29 @@ Meine Idee für die PvP-Mod ist einfach. Wir wählen auf der Karte jeweils ein f
 
 > **Version 0.2.0 · Mein erster Menütest**
 >
-> Den Einzeltest mit dem Böller habe ich in 0.1.0 bestanden. In 0.2.0 öffne ich das Menü auf der Karte mit **F8**. Den neuen Ablauf muss ich noch allein und mit Freunden testen. Hier teile ich den Quellcode. Eine fertige `.mod` gibt es bisher nicht zum Herunterladen.
+> Den Einzeltest mit dem Böller habe ich in 0.1.0 bestanden. In 0.2.0 konnte ich das Menü auf der Karte mit **F8** öffnen. Der vollständige Menütest und die gemeinsame Prüfung mit Freunden stehen noch aus. Hier teile ich den Quellcode. Eine fertige `.mod` gibt es bisher nicht zum Herunterladen.
 
 ## So stelle ich mir eine Runde vor
 
-- **Gebiet wählen** · Ich plane mit zwei bis vier Spielern, den Host mitgezählt. Wir starten erst, wenn jeder ein eigenes Gebiet hat.
+- **Gebiet wählen** · Für den Prototyp plane ich mit höchstens vier Spielern einschließlich Host. Auch im Team wählt jeder sein eigenes freies Gebiet. Erst dann beginnt der Kampf.
 - **Flagge erobern** · Bleibe ich lange genug allein an einer fremden Flagge, gehört das Gebiet mir. Kommt der Verteidiger zurück, pausiert mein Fortschritt. Laufe ich weg, fange ich beim nächsten Versuch wieder bei null an.
 - **Mit Feuerwerk verteidigen** · Wir starten mit je 100 HP. Je näher ich an einer gegnerischen Explosion stehe, desto mehr Schaden nehme ich.
 - **Den Überblick behalten** · Der Host soll Besitz, Eroberungszeit und HP verwalten, damit wir alle denselben Stand sehen.
 
-Die Gebietskämpfe, den Schaden an Spielern und die Begrenzung auf vier Teilnehmer muss ich noch einbauen.
+Die Gebietskämpfe, den Schaden an Spielern und die Begrenzung auf vier aktive Teilnehmer muss ich noch einbauen. Zum Release möchte ich größere Runden unterstützen.
 
-## Welche Spielmodi plane ich noch?
+## Wie möchte ich die Runde einrichten?
 
-Später möchte ich den Spielmodus vor jeder Runde im selben Menü auswählen können. Für die Zeit nach dem ersten spielbaren Prototyp plane ich **Hide & Seek**.
+Wir betreten die Karte über die normale Lobby. Dort soll sich für mich als Host ein kleines Menü automatisch öffnen. Mit der Maus wähle ich Spielmodus und Spielart, teile meine Freunde und mich Rot oder Blau zu oder lasse die Teams zufällig aufteilen. Alle sehen die Aufteilung. Ich kann die Einstellungen prüfen, abbrechen oder die Runde starten. Nach der Runde möchten wir die Teams wechseln können, ohne die Karte zu verlassen.
+
+## Was plane ich für später?
+
+- **Alle gegen alle** · Jeder spielt für sich. Die Teamauswahl entfällt.
+- **Rundenstatistik** · Auf Tastendruck möchte ich die Kills und Tode aller Spieler sehen.
+- **Lebensanzeige** · Ein Balken mit HP-Wert soll zur Oberfläche von Fireworks Mania passen.
+- **Raketen** · Als ersten Versuch überlege ich, jedem einen kleinen Vorrat mit regelmäßigem Nachschub zu geben. Ob ein Shop mit Spielgeld mehr Spaß macht, ist noch offen.
+
+Für die Zeit nach dem ersten spielbaren Prototyp plane ich außerdem **Hide & Seek**.
 
 Ein Team versteckt sich, das andere sucht. Wer sucht, darf die Stadt nicht betreten und muss von außerhalb nach den Versteckten suchen. Vor der Runde legen wir fest, wie viele Feuerwerkskörper zur Verfügung stehen. Wie wir den Vorrat aufteilen und wann jemand als gefunden gilt, ist noch offen.
 
