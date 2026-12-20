@@ -7,5 +7,6 @@
   <ItemGroup>
     <Compile Include="../../Mod/Scripts/ExplosionDamage.cs" />
     <Compile Include="../../Mod/Scripts/ProbeHit.cs" />
+    <Compile Include="../../Mod/Scripts/ProbeSession.cs" />
   </ItemGroup>
 </Project>

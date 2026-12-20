@@ -49,12 +49,36 @@ Check(new ProbeHit().Tick(150, 2) == 0, "Neues Objekt beginnt bei null Sekunden"
 
 foreach (int players in new[] { 2, 4 })
 {
-    var probe = new ProbeHit();
-    int hp = ExplosionDamage.StartingHp;
+    var probe = new ProbeSession();
+    probe.Start();
     foreach (var (time, expectedHp) in new[] { (0d, 100), (4.99, 100), (5d, 70), (10d, 70) })
     {
-        hp = ExplosionDamage.RemainingHp(hp, probe.Tick(time, players));
-        Check(hp == expectedHp, $"{players} Verbindungen nach {time} s: {hp} statt {expectedHp} Test-HP");
+        probe.Tick(time, players);
+        Check(probe.Hp == expectedHp, $"{players} Verbindungen nach {time} s: {probe.Hp} statt {expectedHp} Test-HP");
     }
 }
+var menuTest = new ProbeSession();
+menuTest.Tick(0, 4);
+Check(menuTest.Hp == 0, "Ohne Start keine Anzeige");
+menuTest.Start();
+menuTest.Tick(0, 1);
+menuTest.Tick(10, 1);
+Check(menuTest.Hp == 100, "Allein bleibt der Test bei 100 HP");
+menuTest.Tick(11, 2);
+menuTest.Stop();
+menuTest.Tick(16, 2);
+Check(menuTest.Hp == 0, "Beenden verwirft den Timer und die Anzeige");
+menuTest.Start();
+menuTest.Tick(17, 4);
+Check(menuTest.Hp == 100, "Neustart beginnt mit 100 HP");
+menuTest.Tick(22, 4);
+menuTest.Start();
+Check(menuTest.Hp == 70, "Doppelter Start setzt die HP nicht zurück");
+menuTest.Stop();
+menuTest.Stop();
+Check(menuTest.Hp == 0, "Doppeltes Beenden bleibt ohne Anzeige");
+menuTest.Start();
+menuTest.Tick(40, 2);
+menuTest.Tick(45, 2);
+Check(menuTest.Hp == 70, "Erneuter Treffer nach einem vollständigen Test");
 Console.WriteLine($"{checks} Prüfungen bestanden.");

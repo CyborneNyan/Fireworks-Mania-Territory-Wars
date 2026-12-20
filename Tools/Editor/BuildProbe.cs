@@ -42,15 +42,13 @@ namespace Timo.TerritoryWars.Editor
             {
                 profile.ModAssetsPath = Path.GetFullPath(Root);
                 profile.ModAuthor = "Timo";
-                profile.ModVersion = "0.1.0";
+                profile.ModVersion = "0.2.0";
                 profile.ModExportPath = output.FullName;
                 settings.OptimizeMode = BuildOptimizeMode.FileSize;
                 settings.ShowOutputDirectory = false;
                 settings.Save();
 
-                if (!File.Exists(Root + "/Prefabs/Timo_Firecracker_TerritoryProbe.prefab"))
-                    CreateProbePrefab.Create();
-                CreateProbePrefab.Verify();
+                CreateProbePrefab.Create();
 
                 // Generate Unity's C# projects without launching or switching the user's IDE.
                 var generator = Type.GetType("Packages.Rider.Editor.RiderScriptEditor, Unity.Rider.Editor", true);

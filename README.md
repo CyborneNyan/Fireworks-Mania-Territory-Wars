@@ -4,9 +4,9 @@ Mit **Territory Wars** möchte ich in [Fireworks Mania](https://store.steampower
 
 Meine Idee für die PvP-Mod ist einfach. Wir wählen auf der Karte jeweils ein freies Gebiet, erobern die Flaggen der anderen und verteidigen unsere eigenen mit Feuerwerk.
 
-> **Version 0.1.0 · Mein erster Netzwerktest**
+> **Version 0.2.0 · Mein erster Menütest**
 >
-> Mein Einzeltest war erfolgreich. Ich konnte den Testböller platzieren und zünden. Die Anzeige blieb allein bei 100 Test-HP und verschwand mit dem Böller. Der gemeinsame Test mit meinen Freunden steht noch aus. Hier teile ich den Quellcode. Eine fertige `.mod` gibt es bisher nicht zum Herunterladen.
+> Den Einzeltest mit dem Böller habe ich in 0.1.0 bestanden. In 0.2.0 öffne ich das Menü auf der Karte mit **F8**. Den neuen Ablauf muss ich noch allein und mit Freunden testen. Hier teile ich den Quellcode. Eine fertige `.mod` gibt es bisher nicht zum Herunterladen.
 
 ## So stelle ich mir eine Runde vor
 
@@ -25,21 +25,23 @@ Ein Team versteckt sich, das andere sucht. Wer sucht, darf die Stadt nicht betre
 
 ## Kann ich andere Mods mitbenutzen?
 
-Ich möchte Territory Wars auch zusammen mit anderen Workshop-Mods spielen. Beim ersten gemeinsamen Test probieren wir eine zusätzliche Mod aus und vergleichen, ob der Testböller bei allen dieselbe ID und dieselben Test-HP anzeigt.
+Ich möchte Territory Wars auch zusammen mit anderen Workshop-Mods spielen. Beim ersten gemeinsamen Test probieren wir eine zusätzliche Mod aus und vergleichen, ob wir alle dieselbe Testnummer und dieselben Test-HP sehen.
 
 Laut den [Hinweisen zum Spielupdate vom 17. Dezember 2026](https://steamdb.info/patchnotes/27439976/) lädt Fireworks Mania fehlende Workshop-Mods für die Sitzung, ohne sie zu abonnieren. Meine lokale Testdatei wird dabei nicht mitgeschickt. Ich teile die Mod-Liste vor der Einladung mit meinen Freunden. Eine eigene Abfrage vor dem Download kann ich mit den [offiziellen Mod Tools](https://laumania.github.io/FireworksMania.ModTools/scripting/entry-points/) bisher nicht anzeigen.
 
-## Was ich mit Version 0.1.0 prüfen will
+## So funktioniert das Menü in Version 0.2.0
 
-Bevor ich die ersten Flaggen auf die Karte setze, möchte ich wissen, ob wir alle zur selben Zeit denselben Wert sehen. Dafür habe ich einen Testböller eingebaut. Ihr findet ihn im Inventar unter **Territory Wars – Netzwerktest**. Die Test-HP gehören dem Böller. Eure eigenen Lebenspunkte bleiben unverändert.
+Erstellt wie gewohnt eine Lobby in Fireworks Mania oder ladet allein eine Karte. Schließt das Inventar und das Pausenmenü. Mit **F8** öffnet ihr **Territory Wars**. Das Menü zeigt eure Rolle und wie viele Spieler verbunden sind. Ich verwende dafür ein [Start-Prefab der Mod Tools](https://laumania.github.io/FireworksMania.ModTools/scripting/entry-points/), das mit der Karte geladen wird.
 
-| Was ich teste | Was ich erwarte |
+| Bedienung | Erwartetes Ergebnis |
 | --- | --- |
-| Ich platziere allein einen Böller und warte zehn Sekunden. | Ich sehe eine Objekt-ID und weiterhin 100 Test-HP. |
-| In der privaten Runde platziere ich als Host einen Böller, sobald alle auf der Karte sind. | Wir sehen dieselbe ID. Nach etwa fünf Sekunden mit mindestens zwei verbundenen Spielern sinken die Test-HP einmal von 100 auf 70. |
-| Nach dem Vergleich zünde ich den Böller. | Sobald der Böller weg ist, verschwindet die Anzeige bei uns allen. |
+| Als Host auf „Test starten“ klicken | Das Menü schließt sich. Alle sehen dieselbe Testnummer und 100 Test-HP. |
+| Allein zehn Sekunden warten | Die Anzeige bleibt bei 100 Test-HP. |
+| Mit mindestens zwei Spielern warten | Nach etwa fünf Sekunden sinkt der Wert einmal auf 70 Test-HP. |
+| F8 drücken oder „Schließen“ wählen, während das Menü geöffnet ist | Ihr könnt wieder spielen. Ein laufender Test bleibt sichtbar. |
+| Als Host über F8 „Test beenden“ wählen | Die Anzeige verschwindet bei allen. Ein neuer Test beginnt wieder bei 100. |
 
-Wenn ihr den Test wiederholt, wartet mit dem Zünden, bis ihr die Anzeigen verglichen habt. Den Treffer aus fünf Metern Entfernung simuliere ich über einen Timer.
+Gäste können den Stand ansehen. Nur der Host steuert den Test. Die Test-HP gehören dem Netzwerkobjekt der Karte. Eure Lebenspunkte bleiben unverändert. Für diesen Test braucht ihr keinen Gegenstand aus dem Inventar.
 
 ### So plane ich den privaten Test unter Windows
 
@@ -57,7 +59,7 @@ Für die Logiktests verwende ich das **.NET 8 SDK**. Öffnet im Projektordner ei
 dotnet run --project Tests/Logic
 ```
 
-Damit prüfe ich die Schadensberechnung, die HP-Grenzen, die Wartezeit und das Verhalten bei Verbindungsabbrüchen. Für zwei und vier simulierte Verbindungen prüfe ich die Test-HP nach 0, 4,99, 5 und 10 Sekunden. Am Ende solltet ihr `35 Prüfungen bestanden.` sehen.
+Damit prüfe ich die Schadensberechnung, die HP-Grenzen, die Wartezeit und das Verhalten bei Verbindungsabbrüchen. Für zwei und vier simulierte Verbindungen prüfe ich die Test-HP nach 0, 4,99, 5 und 10 Sekunden. Am Ende solltet ihr `42 Prüfungen bestanden.` sehen.
 
 ## So baut ihr die Test-Mod unter Windows
 
@@ -87,7 +89,7 @@ Für einen lokalen Einzelspielertest könnt ihr die erzeugte Datei bei geschloss
 %USERPROFILE%\AppData\LocalLow\Laumania ApS\Fireworks Mania\Mods
 ```
 
-Startet eine Einzelspielerkarte und sucht im Inventar nach **Territory Wars – Netzwerktest**. Für die spätere gemeinsame Nutzung beschreibt die [Anleitung der Mod Tools](https://laumania.github.io/FireworksMania.ModTools/guides/publishing/) den Weg über mod.io. Ich habe den Prototyp dort noch nicht veröffentlicht.
+Startet eine Einzelspielerkarte und drückt **F8**. Wenn ihr noch 0.1.0 installiert habt, sichert die ältere Datei vor dem Kopieren außerhalb des Mods-Ordners. Für die spätere gemeinsame Nutzung beschreibt die [Anleitung der Mod Tools](https://laumania.github.io/FireworksMania.ModTools/guides/publishing/) den Weg über mod.io. Ich habe den Prototyp dort noch nicht veröffentlicht.
 
 ## Wenn euch etwas auffällt
 
