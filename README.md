@@ -6,7 +6,7 @@ Meine Idee für die PvP-Mod ist einfach. Wir wählen auf der Karte jeweils ein f
 
 > **Version 0.1.0 · Mein erster Netzwerktest**
 >
-> Ich habe die Test-Mod zweimal erfolgreich gebaut und für meinen Einzeltest installiert. Das Platzieren und Zünden im Spiel und die gemeinsame Runde mit meinen Freunden stehen noch aus. Hier teile ich den Quellcode. Eine fertige `.mod` gibt es bisher nicht zum Herunterladen.
+> Mein Einzeltest war erfolgreich. Ich konnte den Testböller platzieren und zünden. Die Anzeige blieb allein bei 100 Test-HP und verschwand mit dem Böller. Der gemeinsame Test mit meinen Freunden steht noch aus. Hier teile ich den Quellcode. Eine fertige `.mod` gibt es bisher nicht zum Herunterladen.
 
 ## So stelle ich mir eine Runde vor
 
