@@ -1,0 +1,31 @@
+# Only project sources, tests, build tools and public documentation.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/Mod/
+!/Mod/Scripts/
+!/Mod/Scripts/*.cs
+!/Tests/
+!/Tests/Logic/
+!/Tests/GameApi/
+!/Tests/Logic/*.cs
+!/Tests/Logic/*.csproj
+!/Tests/GameApi/*.cs
+!/Tests/GameApi/*.csproj
+!/Tools/
+!/Tools/BuildProbe.ps1
+!/Tools/Editor/
+!/Tools/Editor/*.cs
+
+# Local workspace, build products, game and third-party data.
+/.local/
+/Unity/
+**/bin/
+**/obj/
+*.mod
+*.dll
+*.pdb
+*.log
+*.user
+.env*

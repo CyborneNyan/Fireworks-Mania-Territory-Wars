@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Mod/Scripts/*.cs" />
+    <Reference Include="$(GameManaged)/Unity.Netcode.Runtime.dll;$(GameManaged)/FireworksMania.Core.dll;$(GameManaged)/Unity.Collections.dll;$(GameManaged)/UniTask.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(EditorManaged)' == ''">
+    <Reference Include="$(GameManaged)/UnityEngine.CoreModule.dll;$(GameManaged)/UnityEngine.IMGUIModule.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(EditorManaged)' != ''">
+    <Compile Include="../../Tools/Editor/CreateProbePrefab.cs" />
+    <Reference Include="$(EditorManaged)/UnityEngine/UnityEngine.CoreModule.dll;$(EditorManaged)/UnityEngine/UnityEngine.IMGUIModule.dll;$(EditorManaged)/UnityEngine/UnityEditor.CoreModule.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckPath" BeforeTargets="ResolveReferences" Condition="!Exists('$(GameManaged)/FireworksMania.Core.dll')">
+    <Error Text="GameManaged muss auf den Managed-Ordner von Fireworks Mania zeigen." />
+  </Target>
+</Project>
