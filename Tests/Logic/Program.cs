@@ -46,4 +46,15 @@ Check(hit.Tick(125, 2) == 30, "Testtreffer nach fünf Sekunden");
 Check(hit.Tick(125, 2) == 0 && hit.Tick(130, 2) == 0, "Keine Wiederholung");
 Check(hit.Tick(135, 1) == 0 && hit.Tick(145, 2) == 0, "Kein Treffer bei erneutem Beitritt");
 Check(new ProbeHit().Tick(150, 2) == 0, "Neues Objekt beginnt bei null Sekunden");
+
+foreach (int players in new[] { 2, 4 })
+{
+    var probe = new ProbeHit();
+    int hp = ExplosionDamage.StartingHp;
+    foreach (var (time, expectedHp) in new[] { (0d, 100), (4.99, 100), (5d, 70), (10d, 70) })
+    {
+        hp = ExplosionDamage.RemainingHp(hp, probe.Tick(time, players));
+        Check(hp == expectedHp, $"{players} Verbindungen nach {time} s: {hp} statt {expectedHp} Test-HP");
+    }
+}
 Console.WriteLine($"{checks} Prüfungen bestanden.");

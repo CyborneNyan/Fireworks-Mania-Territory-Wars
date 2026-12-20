@@ -41,6 +41,14 @@ Bevor ich die ersten Flaggen auf die Karte setze, möchte ich wissen, ob wir all
 
 Wenn ihr den Test wiederholt, wartet mit dem Zünden, bis ihr die Anzeigen verglichen habt. Den Treffer aus fünf Metern Entfernung simuliere ich über einen Timer.
 
+### So plane ich den privaten Test unter Windows
+
+Ich wähle in den Host-Einstellungen **Nur auf Einladung** und stelle die maximale Spielerzahl zuerst auf **2**, dann auf **4**. Der Host zählt mit. In Fireworks Mania 2026.12.2 prüft das Spiel diese Grenze beim Beitritt. Die Mod selbst begrenzt die Spielerzahl noch nicht.
+
+Für den ersten Versuch verwenden wir auf jedem PC dieselbe lokale Datei. Die Windows-Version liest den lokalen Mods-Ordner beim Kartenladen auch auf dem beitretenden PC ein. Ob die Anzeige damit bei uns allen funktioniert, müssen wir noch ausprobieren. Für die Verteilung über den Workshop ist [mod.io](https://laumania.github.io/FireworksMania.ModTools/guides/publishing/) vorgesehen.
+
+Wir testen zuerst nur Territory Wars. Danach aktiviere ich als Host zusätzlich eine Workshop-Mod, die mindestens einem Gast fehlt. Wir halten fest, was das Spiel vor dem Download anzeigt, ob beide Mods funktionieren und ob der Gast nach der Runde weiterhin kein Abo für die zusätzliche Mod hat.
+
 ## So könnt ihr die Logik testen
 
 Für die Logiktests verwende ich das **.NET 8 SDK**. Öffnet im Projektordner ein Terminal und führt diesen Befehl aus. Unity und das Spiel braucht ihr dafür nicht.
@@ -49,7 +57,7 @@ Für die Logiktests verwende ich das **.NET 8 SDK**. Öffnet im Projektordner ei
 dotnet run --project Tests/Logic
 ```
 
-Damit prüfe ich die Schadensberechnung, die HP-Grenzen, die Wartezeit und das Verhalten bei Verbindungsabbrüchen. Bei Version 0.1.0 solltet ihr am Ende `27 Prüfungen bestanden.` sehen.
+Damit prüfe ich die Schadensberechnung, die HP-Grenzen, die Wartezeit und das Verhalten bei Verbindungsabbrüchen. Für zwei und vier simulierte Verbindungen prüfe ich die Test-HP nach 0, 4,99, 5 und 10 Sekunden. Am Ende solltet ihr `35 Prüfungen bestanden.` sehen.
 
 ## So baut ihr die Test-Mod unter Windows
 
